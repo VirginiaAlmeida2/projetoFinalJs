@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Escolar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Tela Inicial -->
+  <div id="inicio" class="screen active">
+    <h1>Digital School - Escola tecnologica</h1>
+    <h2>Bem-vindo ao Sistema Escolar</h2>
+    <p>Selecione seu tipo de acesso:</p>
+    <button onclick="showScreen('login')">Sou Administrador</button>
+    <button onclick="showScreen('loginAluno')">Sou Aluno</button>
+  </div>
+
+  <!-- Login Admin -->
+  <div id="login" class="screen">
+    <h2>Login do Administrador</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="text" id="loginCpf" placeholder="CPF (apenas números)" required />
+      <button type="submit">Entrar</button>
+      <p id="loginError" class="error"></p>
+    </form>
+    <button type="button" onclick="showScreen('inicio')">← Voltar</button>
+  </div>
+
+  <!-- Cadastro Admin -->
+  <div id="cadastroAdmin" class="screen">
+    <h2>Cadastro de Administrador</h2>
+    <form id="adminRegisterForm">
+      <input type="text" id="adminNome" placeholder="Nome Completo" required />
+      <input type="text" id="adminCpf" placeholder="CPF (apenas números)" required />
+      <input type="email" id="adminEmail" placeholder="Email" required />
+      <button type="submit">Cadastrar</button>
+      <p id="adminRegisterError" class="error"></p>
+      <button type="button" onclick="showScreen('homeAdmin')">← Voltar</button>
+    </form>
+  </div>
+
+  <!-- Home Admin -->
+  <div id="homeAdmin" class="screen">
+    <h2>Painel do Administrador</h2>
+    <button onclick="showScreen('cadastroAdmin')">+ Cadastrar Administrador</button>
+    <button onclick="showScreen('cadastro')">+ Cadastrar Aluno, Turma ou Curso</button>
+    <br /><br />
+
+    <div class="filters">
+      <label for="filterTurma">Turma:</label>
+      <select id="filterTurma">
+        <option value="">Todas</option>
+      </select>
+      <label for="filterCurso">Curso:</label>
+      <select id="filterCurso">
+        <option value="">Todos</option>
+      </select>
+      <button onclick="applyFilters()">Filtrar</button>
+    </div>
+
+    <table id="tabelaAlunos">
+      <thead>
+        <tr>
+          <th>Matrícula</th>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Turma</th>
+          <th>Curso</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="alunosBody"></tbody>
+    </table>
+    <br />
+    <button onclick="logout()">Sair</button>
+  </div>
+
+  <!-- Cadastro Geral -->
+  <div id="cadastro" class="screen">
+    <h2>Cadastro</h2>
+    <div class="tabs">
+      <button onclick="showTab('aluno')">Aluno</button>
+      <button onclick="showTab('turma')">Turma</button>
+      <button onclick="showTab('curso')">Curso</button>
+    </div>
+
+    <!-- Formulário Aluno (com CPF) -->
+    <form id="formAluno" class="tab-content active">
+      <input type="text" id="alunoNome" placeholder="Nome do Aluno" required />
+      <input type="number" id="alunoIdade" placeholder="Idade" min="5" required />
+      <input type="text" id="alunoCpf" placeholder="CPF (apenas números)" required />
+      <select id="alunoTurma" required>
+        <option value="">Selecione uma Turma</option>
+      </select>
+      <select id="alunoCurso" required>
+        <option value="">Selecione um Curso</option>
+      </select>
+      <button type="submit">Salvar Aluno</button>
+    </form>
+
+    <!-- Formulário Turma -->
+    <form id="formTurma" class="tab-content">
+      <input type="text" id="turmaNome" placeholder="Nome da Turma (ex: 1A)" required />
+      <input type="number" id="turmaAno" placeholder="Ano (ex: 2025)" required />
+      <input type="text" id="turmaTurno" placeholder="Turno (Manhã, Tarde, Noite)" required />
+      <button type="submit">Salvar Turma</button>
+    </form>
+
+    <!-- Formulário Curso -->
+    <form id="formCurso" class="tab-content">
+      <input type="text" id="cursoNome" placeholder="Nome do Curso" required />
+      <textarea id="cursoDescricao" placeholder="Descrição do Curso" rows="4" required></textarea>
+      <button type="submit">Salvar Curso</button>
+    </form>
+
+    <br />
+    <button type="button" onclick="showScreen('homeAdmin')">← Voltar</button>
+  </div>
+
+  <!-- Login Aluno (com CPF + Matrícula) -->
+  <div id="loginAluno" class="screen">
+    <h2>Login do Aluno</h2>
+    <form id="alunoLoginForm">
+      <input type="text" id="alunoMatricula" placeholder="Matrícula" required />
+      <input type="text" id="alunoCpfLogin" placeholder="CPF (apenas números)" required />
+      <button type="submit">Acessar Meu Perfil</button>
+      <p id="alunoLoginError" class="error"></p>
+      <button type="button" onclick="showScreen('inicio')">← Voltar</button>
+    </form>
+  </div>
+
+  <!-- Home Aluno -->
+  <div id="homeAluno" class="screen">
+    <h2>Meu Perfil de Aluno</h2>
+    <div id="alunoInfo"></div>
+    <br />
+    <button onclick="logoutAluno()">Sair</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
